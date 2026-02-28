@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'd card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #876;
+            height: 100%;
+        }
+
+        form {
+            margin: 50px;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: aliceblue;
+            gap: 10px;
+
+        }
+
+        input {
+            display: block;
+            border-radius: 3px;
+            font-size: 20px;
+            font-weight: 100;
+        }
+
+        .card {
+            max-width: 300px;
+            display: inline-block;
+            border: 2px solid #333;
+            padding: 20px;
+            border-radius: 10px;
+            color: #fff;
+            margin-bottom: 7px;
+
+
+        }
+
+        .profile {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+
+        }
+
+        .card h3 {
+            margin-top: 20px;
+        }
+
+        .card p {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        .profile img {
+            height: 100%;
+            width: 100px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <form action="">
+            <input type="Name" placeholder="name">
+            <input type="age" placeholder="age">
+            <input type="email" placeholder="email">
+            <input type="address" placeholder="address">
+            <input id="file" type="profile" placeholder="profilepic">
+            <input type="submit">
+        </form>
+
+    </div>
+    <script>
+
+
+        let form = document.querySelector("form");
+        let main = document.querySelector("#main");
+        let input = document.querySelectorAll("input");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Form submitted successfully!");
+
+
+            let card = document.createElement("div");
+            card.classList.add("card");
+            let profile = document.createElement("profile");
+            profile.classList.add("profile");
+            console.log(card);
+            let h1 = document.createElement("h1");
+            h1.textContent = input[0].value;
+            let img = document.createElement("img");
+            img.setAttribute("src", input[4].value);
+            let h3 = document.createElement("h3");
+            h3.textContent = input[1].value;
+            let p = document.createElement("p");
+            p.textContent = input[2].value;
+            let h4 = document.createElement("h4");
+            h4.textContent = input[3].value;
+            profile.appendChild(img);
+            card.appendChild(profile);
+            card.appendChild(h1);
+            card.appendChild(h3);
+            card.appendChild(p);
+            card.appendChild(h4);
+            main.appendChild(card);
+            input.forEach(function (inp) {
+                if (inp.type != "submit") {
+                    inp.value = "";
+                }
+            })
+        });
+
+    </script>
+</body>
+
+</html>
